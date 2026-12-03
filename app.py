@@ -7,7 +7,13 @@ from database import get_chroma_client, process_and_store_files
 # 👇 导入你的超级机器人
 from agent_class import MyAgent 
 
-st.set_page_config(page_title="Agent RAG 知识库", page_icon="🤖", layout="wide")
+st.set_page_config(page_title="EmiyaWei的 AI 帝国", page_icon="👑", layout="wide")
+st.title("👑 欢迎来到 EmiyaWei 的 AI 超级系统")
+st.write("请点击左侧边栏，探索不同的 AI 工具！")
+st.markdown("""
+- 💬 **智能聊天 Agent**：在下方直接与傲娇猫娘对话。
+- 📊 **数据大屏**：在左侧菜单点击进入，上传 Excel 体验智能分析。
+""")
 load_dotenv()
 
 # ==========================================
