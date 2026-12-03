@@ -2,9 +2,10 @@ streamlit
 openai
 chromadb
 python-dotenv
-pypdf
 pdfplumber
 requests
 duckduckgo-search
+beautifulsoup4
 pandas
+matplotlib
 openpyxl
