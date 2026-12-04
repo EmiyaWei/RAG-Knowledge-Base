@@ -6,6 +6,7 @@ import json
 from database import get_chroma_client, process_and_store_files
 # 👇 导入你的超级机器人
 from agent_class import MyAgent 
+import requests
 
 st.set_page_config(page_title="EmiyaWei的 AI 帝国", page_icon="👑", layout="wide")
 st.title("👑 欢迎来到 EmiyaWei 的 AI 超级系统")
@@ -82,19 +83,29 @@ user_input = st.chat_input("输入问题，看看 AI 会用什么工具...")
 
 # 👇👇👇 【第二步修改的地方就在这下面！】 👇👇👇
 if user_input:
-    # 1. 显示用户的气泡
     with st.chat_message("user"):
         st.markdown(user_input)
-    # 存入网页的记忆
     st.session_state.messages.append({"role": "user", "content": user_input})
     
-    # 2. 显示 AI 的气泡
     with st.chat_message("assistant"):
-        with st.spinner("AI 正在翻阅记忆并调度工具..."):
+        with st.spinner("正在呼叫后端 AI 服务器..."):
+            # 👇 核心魔法：不直接调 AI 了，而是向后端发请求！
+            try:
+                # 你的后端地址
+                backend_url = "http://127.0.0.1:8000/api/chat"
+                payload = {"question": user_input}
+                
+                # 发送 POST 请求给 FastAPI
+                response = requests.post(backend_url, json=payload)
+                
+                if response.status_code == 200:
+                    data = response.json()
+                    ai_reply = data["answer"]
+                else:
+                    ai_reply = f"后端服务器报错了，状态码：{response.status_code}"
+            except Exception as e:
+                ai_reply = f"连接后端失败，请确认 server.py 是否启动。错误：{e}"
+                
+            st.markdown(ai_reply)
             
-            # 💥 核心变化：用 st.write_stream 接住流式数据！
-            # 这里的 agent.stream_run 就是你刚刚在 agent_class.py 里加的那个带 yield 的方法
-            ai_reply = st.write_stream(agent.stream_run(user_input))
-            
-    # 3. 把完整的回答存入网页的记忆
     st.session_state.messages.append({"role": "assistant", "content": ai_reply})
